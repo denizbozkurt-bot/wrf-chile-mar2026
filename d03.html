@@ -17,7 +17,7 @@ body{margin:0;height:100vh;overflow:hidden;background:radial-gradient(ellipse at
 </head>
 <body>
 <style>
-#c{position:fixed;inset:0;display:block}
+#c{position:fixed;inset:0;display:block;width:100vw;height:100vh}
 .glass{background:var(--panel);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.07);box-shadow:0 8px 28px rgba(0,0,0,.35);border-radius:14px}
 .hd{position:fixed;top:18px;left:20px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.55)}
 .hd h1{margin:0;font-size:clamp(18px,1.9vw,23px);line-height:1.15;font-weight:700;letter-spacing:-.01em}
@@ -246,7 +246,7 @@ const ctr=new THREE.Vector3(cx,0,cz);
 const views={over:{t:[cx,-DM*.04,cz-H*.04],r:DM*1.6,th:-0.22,ph:0.82},map:{t:[cx,0,cz],r:DM*1.75,th:0,ph:0.02},
   west:{t:[cx+W*.11,0,cz],r:DM*.97,th:-Math.PI/2,ph:1.2},andes:{t:[cx+W*.13,2,cz-H*.09],r:DM*.68,th:0.42,ph:1.22}};
 let fly=null;
-function go(name,instant){const v=views[name],tgt=new THREE.Vector3(...v.t),fit=Math.max(1,1.6/camera.aspect),sph=new THREE.Spherical(v.r*fit,v.ph,v.th),dst=new THREE.Vector3().setFromSpherical(sph).add(tgt);
+function go(name,instant){const v=views[name],tgt=new THREE.Vector3(...v.t),fit=Math.max(1.12,1.6/camera.aspect),sph=new THREE.Spherical(v.r*fit,v.ph,v.th),dst=new THREE.Vector3().setFromSpherical(sph).add(tgt);
   document.querySelectorAll('#vw button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));
   if(instant){camera.position.copy(dst);controls.target.copy(tgt);controls.update();return}
   fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:dst,t1:tgt,s:performance.now()}}
@@ -325,7 +325,7 @@ $('tW').onchange=e=>wind.visible=e.target.checked;
 $('tL').onchange=e=>labels.visible=e.target.checked;
 $('tA').onchange=e=>controls.autoRotate=e.target.checked;
 addEventListener('keydown',e=>{if(e.key===' '&&e.target.tagName!=='INPUT'){e.preventDefault();play(!playing)}});
-const resize=()=>{renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+const resize=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
   const p=renderer.domElement.height/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)));cmat.uniforms.uPx.value=p;smat.uniforms.uPx.value=p};
 addEventListener('resize',resize);resize();go('over',true);
 let still=false;$('tM').onchange=e=>still=!e.target.checked;
