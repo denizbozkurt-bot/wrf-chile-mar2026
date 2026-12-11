@@ -131,7 +131,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const DM=Math.max(W,H);const scene=new THREE.Scene(); scene.fog=new THREE.Fog(0x0b1b2c,DM*1.5,DM*4.5);
 const camera=new THREE.PerspectiveCamera(40,1,1,DM*12);
-const controls=new MapControls(camera,canvas); controls.enableDamping=true; controls.dampingFactor=.1; controls.screenSpacePanning=false; controls.zoomToCursor=true;
+const controls=new MapControls(camera,canvas); controls.enableDamping=true; controls.dampingFactor=.1; controls.screenSpacePanning=false; controls.zoomToCursor=false;
 controls.maxPolarAngle=Math.PI*0.45; controls.minDistance=DM*.04; controls.maxDistance=DM*3.6; controls.autoRotateSpeed=0.35; controls.zoomSpeed=0.9; controls.rotateSpeed=0.6;
 scene.add(new THREE.HemisphereLight(0xdfeaff,0x223040,1.25));
 const sun=new THREE.DirectionalLight(0xfff1dc,0.9); sun.position.set(-500,300,-150); scene.add(sun);
@@ -243,10 +243,10 @@ function placePins(){const ve=G.scale.y;for(const {l,s,ln,g} of pins){const x=l.
 
 // camera views with smooth flights
 const ctr=new THREE.Vector3(cx,0,cz);
-const views={over:{t:[cx,0,cz],r:DM*1.29,th:-0.25,ph:0.85},map:{t:[cx,0,cz],r:DM*1.57,th:0,ph:0.02},
+const views={over:{t:[cx,-DM*.04,cz-H*.04],r:DM*1.6,th:-0.22,ph:0.82},map:{t:[cx,0,cz],r:DM*1.75,th:0,ph:0.02},
   west:{t:[cx+W*.11,0,cz],r:DM*.97,th:-Math.PI/2,ph:1.2},andes:{t:[cx+W*.13,2,cz-H*.09],r:DM*.68,th:0.42,ph:1.22}};
 let fly=null;
-function go(name,instant){const v=views[name],tgt=new THREE.Vector3(...v.t),fit=Math.max(1,1.35/camera.aspect),sph=new THREE.Spherical(v.r*fit,v.ph,v.th),dst=new THREE.Vector3().setFromSpherical(sph).add(tgt);
+function go(name,instant){const v=views[name],tgt=new THREE.Vector3(...v.t),fit=Math.max(1,1.6/camera.aspect),sph=new THREE.Spherical(v.r*fit,v.ph,v.th),dst=new THREE.Vector3().setFromSpherical(sph).add(tgt);
   document.querySelectorAll('#vw button').forEach(b=>b.classList.toggle('on',b.dataset.v===name));
   if(instant){camera.position.copy(dst);controls.target.copy(tgt);controls.update();return}
   fly={p0:camera.position.clone(),t0:controls.target.clone(),p1:dst,t1:tgt,s:performance.now()}}
@@ -335,7 +335,12 @@ renderer.setAnimationLoop(()=>{const dt=Math.min(clock.getDelta(),.1);if(!still)
   rmat.uniforms.uT.value=tAll;smat.uniforms.uT.value=tAll;
   if(fly){const t=Math.min(1,(performance.now()-fly.s)/(fly.d||1400)),e=ease(t);camera.position.lerpVectors(fly.p0,fly.p1,e);controls.target.lerpVectors(fly.t0,fly.t1,e);if(t>=1)fly=null}
   if(!still&&wind.visible)stepWind(dt);
-  controls.update();const tg_=controls.target,ox=tg_.x,oz=tg_.z;tg_.x=Math.min(W,Math.max(0,tg_.x));tg_.z=Math.min(0,Math.max(-H,tg_.z));camera.position.x+=tg_.x-ox;camera.position.z+=tg_.z-oz;placePins();
+  controls.update();
+  {const tg_=controls.target,dist=camera.position.distanceTo(tg_),far=DM*1.15;          // zoomed far out: glide back to the domain centre
+   let kx=0,kz=0;if(!fly&&dist>far){const k=Math.min(1,(dist-far)/(DM*.6))*.08;kx=(cx-tg_.x)*k;kz=(cz-tg_.z)*k}
+   const mx=W*.35,mz=H*.35,ox=Math.min(W+mx,Math.max(-mx,tg_.x+kx))-tg_.x,oz=Math.min(mz,Math.max(-H-mz,tg_.z+kz))-tg_.z;  // keep some of the map on screen
+   if(ox||oz){tg_.x+=ox;tg_.z+=oz;camera.position.x+=ox;camera.position.z+=oz}}
+  placePins();
   $('cpa').style.transform=`rotate(${THREE.MathUtils.radToDeg(controls.getAzimuthalAngle())}deg)`;
   renderer.render(scene,camera)});
 }
