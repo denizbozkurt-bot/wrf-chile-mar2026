@@ -19,7 +19,7 @@ a.card:hover,a.card:focus-visible{transform:translateY(-3px);border-color:var(--
 .card h2{margin:6px 0 4px;font-size:18px}
 .card p{margin:0;color:var(--mut);font-size:14px}
 .go{margin-top:14px;color:var(--acc);font-weight:600;font-size:14px}
-.sw{height:120px;border-radius:10px;margin-bottom:14px;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),url(d01/terrain.jpg) center/cover}
+.sw{height:120px;border-radius:10px;margin-bottom:14px;background-size:cover!important;background-position:center!important;background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)),url(d01_terrain.jpg) center/cover}
 footer{margin-top:28px;color:var(--mut);font-size:13px}
 </style>
 </head>
@@ -28,11 +28,11 @@ footer{margin-top:28px;color:var(--mut);font-size:13px}
   <h1>Storm over central Chile · 14–17 March 2026</h1>
   <p class="sub">WRF simulation (CTR), hourly output from 14 March 12 UTC to 17 March 12 UTC. Choose a domain to explore clouds, rain, snow and surface wind in 3D.</p>
   <div class="grid">
-    <a class="card" href="d01/"><div class="sw" style="background-image:url(d01/terrain.jpg)"></div><div class="res">18 km <small>d01</small></div><h2>Large scale</h2><p>Southeast Pacific and southern South America, about 25°S to 48°S.</p><div class="go">Open 3D viewer →</div></a>
-    <a class="card" href="d02/"><div class="sw" style="background-image:url(d02/terrain.jpg)"></div><div class="res">6 km <small>d02</small></div><h2>Regional</h2><p>Central and south-central Chile and the Andes, about 30°S to 42°S.</p><div class="go">Open 3D viewer →</div></a>
-    <a class="card" href="d03/"><div class="sw" style="background-image:url(d03/terrain.jpg)"></div><div class="res">2 km <small>d03</small></div><h2>Local detail</h2><p>O'Higgins to Biobío in detail (34°S to 38°S): coast, Coastal Range, Central Valley and Andes.</p><div class="go">Open 3D viewer →</div></a>
+    <a class="card" href="d01.html"><div class="sw" style="background-image:url(d01_terrain.jpg)"></div><div class="res">18 km <small>d01</small></div><h2>Large scale</h2><p>Southeast Pacific and southern South America, about 25°S to 48°S.</p><div class="go">Open 3D viewer →</div></a>
+    <a class="card" href="d02.html"><div class="sw" style="background-image:url(d02_terrain.jpg)"></div><div class="res">6 km <small>d02</small></div><h2>Regional</h2><p>Central and south-central Chile and the Andes, about 30°S to 42°S.</p><div class="go">Open 3D viewer →</div></a>
+    <a class="card" href="d03.html"><div class="sw" style="background-image:url(d03_terrain.jpg)"></div><div class="res">2 km <small>d03</small></div><h2>Local detail</h2><p>O'Higgins to Biobío in detail (34°S to 38°S): coast, Coastal Range, Central Valley and Andes.</p><div class="go">Open 3D viewer →</div></a>
   </div>
-  <footer>Model simulation, not observations · Department of Meteorology / CEACC, Universidad de Valparaíso</footer>
+  <footer>Model simulation, not observations · Deniz Bozkurt, Department of Meteorology, Universidad de Valparaíso · CR2, Chile</footer>
 </main>
 </body>
 </html>
